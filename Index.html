@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Héroes de la Independencia - Patrios Dominicanos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #002868;
+            --secondary-color: #CE1126;
+            --accent-color: #FFFFFF;
+            --gold-color: #FFD700;
+            --dark-bg: #1a1a1a;
+            --light-bg: #f8f9fa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2c2c2c 100%);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><path fill="%23ffffff20" d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+
+        .flag-emblem {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 30px;
+            background: linear-gradient(45deg, 
+                var(--primary-color) 0%, var(--primary-color) 25%, 
+                var(--accent-color) 25%, var(--accent-color) 50%, 
+                var(--secondary-color) 50%, var(--secondary-color) 75%, 
+                var(--accent-color) 75%, var(--accent-color) 100%);
+            border-radius: 50%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: pulse 2s infinite;
+            position: relative;
+        }
+
+        .flag-emblem::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 140px;
+            height: 140px;
+            background: linear-gradient(90deg, 
+                var(--primary-color) 0%, var(--primary-color) 33.33%, 
+                var(--accent-color) 33.33%, var(--accent-color) 66.66%, 
+                var(--secondary-color) 66.66%, var(--secondary-color) 100%);
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .flag-emblem::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 130px;
+            height: 130px;
+            background: linear-gradient(0deg, 
+                var(--primary-color) 0%, var(--primary-color) 50%, 
+                var(--accent-color) 50%, var(--accent-color) 100%);
+            border-radius: 50%;
+            z-index: 2;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: bold;
+            text-align: center;
+            margin: 60px 0 40px;
+            color: var(--gold-color);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .hero-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+            background: rgba(255,255,255,0.15);
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .hero-name {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--gold-color);
+            margin-bottom: 15px;
+        }
+
+        .hero-dates {
+            font-style: italic;
+            color: #ccc;
+            margin-bottom: 15px;
+        }
+
+        .hero-bio {
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .hero-quote {
+            background: rgba(255,215,0,0.1);
+            border-left: 4px solid var(--gold-color);
+            padding: 15px;
+            font-style: italic;
+            margin: 20px 0;
+            font-size: 1.1rem;
+        }
+
+        .hero-contributions {
+            background: rgba(0,40,104,0.2);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+
+        .hero-contributions h5 {
+            color: var(--gold-color);
+            margin-bottom: 10px;
+        }
+
+        .hero-contributions ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .hero-contributions li {
+            padding: 5px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .hero-contributions li:before {
+            content: "★ ";
+            color: var(--gold-color);
+            font-weight: bold;
+        }
+
+        .symbol-section {
+            background: rgba(0,0,0,0.3);
+            padding: 60px 0;
+            margin: 40px 0;
+        }
+
+        .symbol-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .symbol-card:hover {
+            transform: scale(1.02);
+            background: rgba(255,255,255,0.1);
+        }
+
+        .symbol-icon {
+            font-size: 4rem;
+            color: var(--gold-color);
+            margin-bottom: 20px;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--gold-color);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin: 30px 0;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 20px;
+            width: 15px;
+            height: 15px;
+            background: var(--gold-color);
+            border-radius: 50%;
+            transform: translateX(-50%);
+            z-index: 1;
+        }
+
+        .timeline-content {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+            width: 45%;
+            backdrop-filter: blur(5px);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-left: auto;
+        }
+
+        .timeline-date {
+            color: var(--gold-color);
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .navbar-custom {
+            background: rgba(0,40,104,0.9);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+        }
+
+        .navbar-custom .navbar-brand {
+            color: var(--gold-color) !important;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        .navbar-custom .nav-link {
+            color: #fff !important;
+            transition: color 0.3s ease;
+        }
+
+        .navbar-custom .nav-link:hover {
+            color: var(--gold-color) !important;
+        }
+
+        .footer {
+            background: var(--primary-color);
+            color: var(--accent-color);
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .scroll-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--gold-color);
+            color: var(--primary-color);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .scroll-to-top:hover {
+            background: var(--accent-color);
+            transform: scale(1.1);
+        }
+
+        .scroll-to-top.visible {
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .timeline::before {
+                left: 30px;
+            }
+            
+            .timeline-item::before {
+                left: 30px;
+            }
+            
+            .timeline-content {
+                width: calc(100% - 60px);
+                margin-left: 60px !important;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <i class="fas fa-flag"></i> Patrios Dominicanos
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#independencia-efimera">Independencia Efímera</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#independencia-nacional">Independencia Nacional</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#guerras-posteriores">Guerras Posteriores</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#simbolos-nacionales">Símbolos Nacionales</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <div class="flag-emblem"></div>
+                <h1 class="hero-title">Héroes de la Independencia Dominicana</h1>
+                <p class="hero-subtitle">Los forjadores de nuestra libertad y soberanía</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Independencia Efímera Section -->
+    <section id="independencia-efimera" class="container my-5">
+        <h2 class="section-title">Héroes de la Independencia Efímera (1821-1822)</h2>
+        <div class="row">
+            <div class="col-lg-6 col-md-6 mb-4">
+                <div class="hero-card">
+                    <img src="https://alchetron.com/cdn/jos-nez-de-cceres-1994291c-913a-483a-8107-baeaaf53698-resize-750.jpeg" alt="José Núñez de Cáceres" class="hero-image">
+                    <h3 class="hero-name">José Núñez de Cáceres</h3>
+                    <p class="hero-dates">1772-1846</p>
+                    <div class="hero-bio">
+                        Líder intelectual y político que proclamó la independencia de la parte española de Hispaniola el 1 de diciembre de 1821, estableciendo el Estado Independiente de Haití Español.
+                    </div>
+                    <div class="hero-quote">
+                        "La libertad es el derecho sagrado de todo pueblo para decidir su propio destino."
+                    </div>
+                    <div class="hero-contributions">
+                        <h5>Aportes Principales:</h5>
+                        <ul>
+                            <li>Redactor del Acta de Independencia de 1821</li>
+                            <li>Presidente del Estado Independiente de Haití Español</li>
+                            <li>Promotor de la educación y cultura</li>
+                            <li>Defensor de la soberanía dominicana</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-6 mb-4">
+                <div class="hero-card">
+                    <img src="https://kioscodelahistoria.com/wp-content/uploads/2023/10/Manuel-Villalongin-1024x529.jpg" alt="Manuel Jimenes" class="hero-image">
+                    <h3 class="hero-name">Manuel Jimenes</h3>
+                    <p class="hero-dates">1808-1854</p>
+                    <div class="hero-bio">
+                        Militar y político que apoyó activamente la independencia efímera, desempeñando un papel crucial en la organización de las fuerzas independentistas.
+                    </div>
+                    <div class="hero-quote">
+                        "El sacrificio de hoy es la libertad de mañana."
+                    </div>
+                    <div class="hero-contributions">
+                        <h5>Aportes Principales:</h5>
+                        <ul>
+                            <li>Organizador de las milicias independentistas</li>
+                            <li>Defensor de la autonomía territorial</li>
+                            <li>Luchador contra la intervención extranjera</li>
+                            <li>Promotor de la unidad nacional</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Independencia Nacional Section -->
+    <section id="independencia-nacional" class="container my-5">
+        <h2 class="section-title">Héroes de la Independencia Nacional (1844)</h2>
+        <div class="row">
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="hero-card">
+                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh9GSAi5usgHPCCfenOmF3OhdMwMl49WyqCaOKp4YUvXUS_49PU0Vw9sk3TGq5NmVuQ2YVkhWJ6aHuPmTWNXdxk50GgVnT8DxF1FPxgcppeCIACVaxKtQ4JTRcoFyWRpMDSltAH3QZPZwShL-CnSi-3K_GOiuUbeiL3JqYp1ZpwP8R9HmoLgf3Z981i9A/s1200/Juan_Pablo_Duarte.png" alt="Juan Pablo Duarte" class="hero-image">
+                    <h3 class="hero-name">Juan Pablo Duarte</h3>
+                    <p class="hero-dates">1813-1876</p>
+                    <div class="hero-bio">
+                        Padre de la Patria, ideólogo y organizador del movimiento independentista. Fundó la sociedad secreta La Trinitaria y fue el principal arquitecto de la independencia dominicana.
+                    </div>
+                    <div class="hero-quote">
+                        "¡Viva la República Dominicana! ¡Muera la tiranía!"
+                    </div>
+                    <div class="hero-contributions">
+                        <h5>Aportes Principales:</h5>
+                        <ul>
+                            <li>Fundador de La Trinitaria (1838)</li>
+                            <li>Redactor del Manifiesto de Independence</li>
+                            <li>Primer Presidente de la República</li>
+                            <li>Arquitecto de la Constitución de 1844</li>
+                            <li>Promotor de los valores democráticos</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="hero-card">
+                    <img src="https://sinfronterasdigital.com/wp-content/uploads/2023/03/Francisco-del-Rosario-Sanchez-696x696.jpg" alt="Francisco del Rosario Sánchez" class="hero-image">
+                    <h3 class="hero-name">Francisco del Rosario Sánchez</h3>
+                    <p class="hero-dates">1817-1861</p>
+                    <div class="hero-bio">
+                        Presidente de la Junta Gubernativa que proclamó la independencia el 27 de febrero de 1844. Abogado y orador brillante, fue el ejecutor principal del plan independentista.
+                    </div>
+                    <div class="hero-quote">
+                        "Dios, Patria y Libertad son los principios que guían nuestra causa."
+                    </div>
+                    <div class="hero-contributions">
+                        <h5>Aportes Principales:</h5>
+                        <ul>
+                            <li>Presidente de la Junta Gubernativa</li>
+                            <li>Firmante del Acta de Independencia</li>
+                            <li>Defensor de la soberanía nacional</li>
+                            <li>Luchador contra la anexión a España</li>
+                            <li>Mártir de la Restauración</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="hero-card">
+                    <img src="https://nuestroshijos.do/wp-content/uploads/2014/02/d8d82c266eb7fddde33926f5670b34b7.jpg" alt="Matías Ramón Mella" class="hero-image">
+                    <h3 class="hero-name">Matías Ramón Mella</h3>
+                    <p class="hero-dates">1816-1864</p>
+                    <div class="hero-bio">
+                        Militar y estratega clave en la lucha independentista. Su famoso "baluarte" con la trompeta de La Invocación marcó el inicio de la guerra de independencia.
+                    </div>
+                    <div class="hero-quote">
+                        "¡El baluarte de la Patria o la muerte!"
+                    </div>
+                    <div class="hero-contributions">
+                        <h5>Aportes Principales:</h5>
+                        <ul>
+                            <li>Organizador militar de la independencia</li>
+                            <li>Héroe del 27 de febrero de 1844</li>
+                            <li>Estratega militar brillante</li>
+                            <li>Defensor de la soberanía territorial</li>
+                            <li>Luchador en la Guerra de la Restauración</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guerras Posteriores Section -->
+    <section id="guerras-posteriores" class="container my-5">
+        <h2 class="section-title">Héroes de las Guerras Posteriores</h2>
+        <div class="row">
+            <div class="col-lg-6 col-md-6 mb-4">
+                <div class="hero-card">
+                    <img src="https://pbs.twimg.com/media/Cr1ScRSUAAEgiO2.jpg" alt="Gregorio Luperón" class="hero-image">
+                    <h3 class="hero-name">Gregorio Luperón</h3>
+                    <p class="hero-dates">1839-1897</p>
+                    <div class="hero-bio">
+                        Líder principal de la Guerra de la Restauración (1863-1865) contra la anexión a España. Estratega militar y político que defendió la soberanía dominicana.
+                    </div>
+                    <div class="hero-quote">
+                        "Prefiero morir de pie que vivir de rodillas ante el opresor extranjero."
+                    </div>
+                    <div class="hero-contributions">
+                        <h5>Aportes Principales:</h5>
+                        <ul>
+                            <li>Líder de la Guerra de la Restauración</li>
+                            <li>Presidente de la República en múltiples ocasiones</li>
+                            <li>Defensor de la soberanía nacional</li>
+                            <li>Promotor de la educación y progreso</li>
+                            <li>Modernizador de las instituciones</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-6 mb-4">
+                <div class="hero-card">
+                    <img src="https://brasil-turismo.com/rio-grande-sul/historia/imagens/baiano.jpg" alt="Fernando Arturo de Meriño" class="hero-image">
+                    <h3 class="hero-name">Fernando Arturo de Meriño</h3>
+                    <p class="hero-dates">1833-1906</p>
+                    <div class="hero-bio">
+                        Sacerdote y militar que participó activamente en la Guerra de la Restauración. Arzobispo de Santo Domingo y defensor de la justicia social.
+                    </div>
+                    <div class="hero-quote">
+                        "La verdadera libertad no puede existir sin justicia y equidad para todos."
+                    </div>
+                    <div class="hero-contributions">
+                        <h5>Aportes Principales:</h5>
+                        <ul>
+                            <li>Luchador en la Guerra de la Restauración</li>
+                            <li>Presidente de la República (1880-1882)</li>
+                            <li>Arzobispo de Santo Domingo</li>
+                            <li>Defensor de los derechos humanos</li>
+                            <li>Promotor de la educación religiosa</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Símbolos Nacionales Section -->
+    <section id="simbolos-nacionales" class="symbol-section">
+        <div class="container">
+            <h2 class="section-title">Símbolos Nacionales</h2>
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="symbol-card">
+                        <div class="symbol-icon">
+                            <i class="fas fa-flag"></i>
+                        </div>
+                        <h3>Bandera Nacional</h3>
+                        <p class="hero-dates">Creada en 1844</p>
+                        <div class="hero-bio">
+                            Diseñada por Juan Pablo Duarte, la bandera cuatricolor representa los ideales de la nación. La cruz blanca simboliza la salvación y los colores representan:
+                        </div>
+                        <div class="hero-contributions">
+                            <ul>
+                                <li><strong>Azul:</strong> Libertad y progreso</li>
+                                <li><strong>Rojo:</strong> Sangre de los héroes</li>
+                                <li><strong>Blanco:</strong> Paz y unidad</li>
+                            </ul>
+                        </div>
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-content">
+                                    <div class="timeline-date">1844</div>
+                                    <p>Diseño original de Juan Pablo Duarte</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-content">
+                                    <div class="timeline-date">1863-1865</div>
+                                    <p>Modificada durante la Restauración</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-content">
+                                    <div class="timeline-date">1913</div>
+                                    <p>Establecimiento del diseño actual</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="symbol-card">
+                        <div class="symbol-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Escudo Nacional</h3>
+                        <p class="hero-dates">Oficializado en 1844</p>
+                        <div class="hero-bio">
+                            El escudo contiene elementos simbólicos que representan la historia y valores de la República Dominicana, incluyendo la Biblia y la cruz.
+                        </div>
+                        <div class="hero-contributions">
+                            <ul>
+                                <li><strong>Biblia:</strong> Fe y valores cristianos</li>
+                                <li><strong>Rama de laurel:</strong> Victoria y gloria</li>
+                                <li><strong>Rama de palma:</strong> Triunfo y paz</li>
+                                <li><strong>Lanza y fusil:</strong> Defensa de la soberanía</li>
+                            </ul>
+                        </div>
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-content">
+                                    <div class="timeline-date">1844</div>
+                                    <p>Primer diseño oficial</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-content">
+                                    <div class="timeline-date">1913</div>
+                                    <p>Modificaciones y estandarización</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="symbol-card">
+                        <div class="symbol-icon">
+                            <i class="fas fa-music"></i>
+                        </div>
+                        <h3>Himno Nacional</h3>
+                        <p class="hero-dates">Composición: 1883</p>
+                        <div class="hero-bio">
+                            Compuesto por José Reyes con letra de Emilio Prud'Homme, el himno nacional expresa el patriotismo y los valores fundamentales de la nación dominicana.
+                        </div>
+                        <div class="hero-contributions">
+                            <ul>
+                                <li><strong>Música:</strong> José Reyes</li>
+                                <li><strong>Letra:</strong> Emilio Prud'Homme</li>
+                                <li><strong>Adopción oficial:</strong> 1934</li>
+                                <li><strong>Significado:</strong> Exaltación patriótica</li>
+                            </ul>
+                        </div>
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-content">
+                                    <div class="timeline-date">1883</div>
+                                    <p>Composición original</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-content">
+                                    <div class="timeline-date">1934</div>
+                                    <p>Adopción como himno oficial</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <h3>Héroes de la Independencia Dominicana</h3>
+                    <p>Recordando a los forjadores de nuestra libertad y soberanía</p>
+                    <div class="mt-4">
+                        <i class="fas fa-flag"></i> República Dominicana
+                    </div>
+                    <p class="mt-3 mb-0">© 2024 - Tributo a los Héroes Patrios</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <div class="scroll-to-top" id="scrollToTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll to top functionality
+        const scrollToTop = document.getElementById('scrollToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollToTop.classList.add('visible');
+            } else {
+                scrollToTop.classList.remove('visible');
+            }
+        });
+
+        scrollToTop.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all hero cards and symbol cards
+        document.querySelectorAll('.hero-card, .symbol-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+
+        // Navbar background on scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar-custom');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(0,40,104,0.95)';
+            } else {
+                navbar.style.background = 'rgba(0,40,104,0.9)';
+            }
+        });
+
+        // Add hover effect to timeline items
+        document.querySelectorAll('.timeline-item').forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.querySelector('.timeline-content').style.background = 'rgba(255,255,255,0.15)';
+            });
+            item.addEventListener('mouseleave', function() {
+                this.querySelector('.timeline-content').style.background = 'rgba(255,255,255,0.1)';
+            });
+        });
+    </script>
+</body>
+</html>
